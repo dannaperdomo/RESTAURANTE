@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — Del Papa Cucina Italiana</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HISTORIA ── */
+    .historia {
+      padding: 6rem;
+      background: linear-gradient(180deg, var(--dark) 0%, #200A00 100%);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-frame {
+      background: linear-gradient(135deg, var(--marinara) 0%, #5a1500 100%);
+      padding: 3rem;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(166,155,2,0.2);
+      pointer-events: none;
+    }
+    .about-frame::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid rgba(166,155,2,0.08);
+      pointer-events: none;
+    }
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: var(--cream);
+    }
+    .about-quote-author {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(254,251,165,0.5);
+    }
+    .historia-right {}
+    .historia-label {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.25em;
+      font-size: 0.8rem;
+      color: var(--lime);
+      margin-bottom: 1rem;
+    }
+    .historia-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--parchment);
+      margin-bottom: 2rem;
+    }
+    .historia-title em { font-style: italic; color: var(--cream); }
+    .historia-body p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(255,248,231,0.6);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── TAGS ── */
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+    .tag {
+      border: 1px solid rgba(166,155,2,0.3);
+      padding: 0.4rem 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      color: var(--lime);
+      transition: all 0.3s;
+    }
+    .tag:hover { background: rgba(166,155,2,0.1); border-color: var(--lime); }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      padding: 6rem;
+      background: #0F0400;
+    }
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--olive) 15%, var(--olive) 85%, transparent);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--lime);
+      letter-spacing: 0.1em;
+      min-width: 80px;
+      padding-top: 0.3rem;
+      position: relative;
+    }
+    .timeline-year::after {
+      content: '';
+      position: absolute;
+      right: -1.5rem;
+      top: 0.7rem;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--salmon);
+      border: 2px solid var(--marinara);
+      box-shadow: 0 0 10px rgba(182,73,38,0.5);
+    }
+    .timeline-content {}
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-text { font-size: 0.95rem; color: rgba(255,248,231,0.5); line-height: 1.7; font-weight: 300; }
+
+    /* ── EQUIPO ── */
+    .equipo-section {
+      padding: 6rem;
+      background: linear-gradient(180deg, #0F0400 0%, var(--dark) 100%);
+    }
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(254,251,165,0.05);
+    }
+    .equipo-card {
+      background: var(--dark);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .equipo-card:hover { background: #200A00; }
+    .equipo-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--marinara), var(--olive));
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid rgba(166,155,2,0.2);
+    }
+    .equipo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin-bottom: 0.3rem;
+    }
+    .equipo-role {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--lime);
+      margin-bottom: 0.8rem;
+    }
+    .equipo-bio { font-size: 0.85rem; color: rgba(255,248,231,0.4); line-height: 1.6; font-weight: 300; }
+
+    /* ── VALORES ── */
+    .valores-section {
+      padding: 5rem 6rem;
+      background: var(--salmon);
+      position: relative;
+      overflow: hidden;
+    }
+    .valores-section::before {
+      content: 'VALORI';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14rem;
+      color: rgba(0,0,0,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .valor-card { text-align: center; }
+    .valor-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+    .valor-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .valor-desc { font-size: 0.85rem; color: rgba(26,8,0,0.6); line-height: 1.6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .historia, .timeline-section, .equipo-section, .valores-section { padding: 5rem 3rem; }
+      .historia { grid-template-columns: 1fr; gap: 3rem; }
+      .valores-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .historia, .timeline-section, .equipo-section, .valores-section { padding: 4rem 2rem; }
+      .equipo-grid { grid-template-columns: 1fr; }
+      .timeline::before { left: 60px; }
+      .timeline-year { min-width: 60px; font-size: 0.9rem; }
+    }
+    @media (max-width: 480px) {
+      .valores-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>DAL 1987</span><span class="dot">✦</span>
+    <span>TRADIZIONE ITALIANA</span><span class="dot">✦</span>
+    <span>PASSIONE E ARTE</span><span class="dot">✦</span>
+    <span>TRE GENERAZIONI</span><span class="dot">✦</span>
+    <span>DAL 1987</span><span class="dot">✦</span>
+    <span>TRADIZIONE ITALIANA</span><span class="dot">✦</span>
+    <span>PASSIONE E ARTE</span><span class="dot">✦</span>
+    <span>TRE GENERAZIONI</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="logo"><span>Del</span> Papa</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="menu.html">Menú</a></li>
+    <li><a href="nosotros.html" class="active">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <a href="contacto.html#reserva" class="btn-primary" style="font-size:0.8rem;padding:0.7rem 1.5rem;">Reservar Mesa</a>
+</nav>
+
+<div class="page-hero">
+  <p class="page-hero-eyebrow">✦ La Nostra Storia ✦</p>
+  <h1 class="page-hero-title">Tres generaciones<br>de <em>pasión</em></h1>
+</div>
+
+<div class="color-strip">
+  <div style="background:#FEFBA5"></div>
+  <div style="background:#A69B02"></div>
+  <div style="background:#746B03"></div>
+  <div style="background:#B64926"></div>
+  <div style="background:#8E2800"></div>
+</div>
+
+<!-- HISTORIA -->
+<section class="historia">
+  <div class="historia-left">
+    <div class="about-frame">
+      <p class="about-quote">"La cucina è un atto d'amore. Ogni piatto racconta la storia di chi lo ha preparato con il cuore."</p>
+      <p class="about-quote-author">— Marco Del Papa, Chef Fondador</p>
+    </div>
+    <div class="about-tags">
+      <span class="tag">Sin Gluten</span>
+      <span class="tag">Opciones Veganas</span>
+      <span class="tag">Carta de Vinos</span>
+      <span class="tag">Terraza</span>
+      <span class="tag">Eventos Privados</span>
+      <span class="tag">Delivery</span>
+    </div>
+  </div>
+  <div class="historia-right">
+    <p class="historia-label">✦ Nuestra Historia</p>
+    <h2 class="historia-title">Cocina con <em>alma</em>,<br>ingredientes con historia</h2>
+    <div class="historia-body">
+      <p>El restaurante Del Papa nació en 1987 cuando Marco Del Papa viajó desde Nápoles con una maleta, dos recetas de su madre y el sueño de compartir la auténtica cocina italiana con el mundo.</p>
+      <p>Instalado en el corazón de Madrid, Marco transformó un pequeño local de la Via Roma en un templo de la gastronomía italiana. Los ingredientes siempre importados directamente desde Nápoles, Toscana y Sicilia: tomates San Marzano, mozzarella fior di latte, aceite de oliva virgen extra, y el insuperable Parmigiano Reggiano DOP.</p>
+      <p>Hoy, su hija Sofia continúa esa tradición desde los fogones, integrando técnicas modernas sin renunciar jamás a los sabores originales que convirtieron a Del Papa en uno de los referentes de la cocina italiana en España.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-header">
+    <p class="section-label">✦ Nuestra Trayectoria ✦</p>
+    <h2 class="section-title">37 años de <em>Historia</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1987</div>
+      <div class="timeline-content">
+        <div class="timeline-title">El Comienzo</div>
+        <div class="timeline-text">Marco Del Papa llega a Madrid desde Nápoles con su libro de recetas familiar. Abre Del Papa en un pequeño local de 40 m² en el barrio de Malasaña con tan solo 8 mesas.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1995</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Primera Expansión</div>
+        <div class="timeline-text">El éxito obliga a mudarse al local actual en Via Roma. Se añade la terraza exterior y la bodega de vinos italianos, que hoy cuenta con más de 80 referencias.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2003</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Reconocimiento Nacional</div>
+        <div class="timeline-text">Del Papa recibe su primera mención en la Guía Michelin como restaurante recomendado. Marco viaja a Italia para formarse en la Academia de Cocina de Bologna.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2015</div>
+      <div class="timeline-content">
+        <div class="timeline-title">La Nueva Generación</div>
+        <div class="timeline-text">Sofia Del Papa regresa de su formación en el Basque Culinary Center y comienza a co-dirigir la cocina. Se introduce el menú degustación y los talleres de pasta.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2024</div>
+      <div class="timeline-content">
+        <div class="timeline-title">Hoy</div>
+        <div class="timeline-text">Con 37 años de historia, Del Papa sigue fiel a su esencia: ingredientes auténticos, recetas de familia y el alma italiana en cada plato. Sofia lidera ahora la cocina con una visión renovada.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo-section">
+  <div class="section-header">
+    <p class="section-label">✦ Il Nostro Team ✦</p>
+    <h2 class="section-title">Nuestro <em>Equipo</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="equipo-grid">
+    <div class="equipo-card">
+      <div class="equipo-avatar">👨‍🍳</div>
+      <div class="equipo-name">Marco Del Papa</div>
+      <div class="equipo-role">Chef Fundador</div>
+      <div class="equipo-bio">Nacido en Nápoles en 1958. Lleva 37 años cocinando con el alma. Su ragù de 6 horas es ya una leyenda en Madrid.</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">👩‍🍳</div>
+      <div class="equipo-name">Sofia Del Papa</div>
+      <div class="equipo-role">Chef Ejecutiva</div>
+      <div class="equipo-bio">Formada en el Basque Culinary Center y las cocinas de Milano. Fusiona tradición y técnica con una visión contemporánea única.</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">🍷</div>
+      <div class="equipo-name">Luca Ferretti</div>
+      <div class="equipo-role">Sommelier</div>
+      <div class="equipo-bio">Nacido en Florencia. Especialista en vinos del Piamonte y la Toscana. Cuida nuestra bodega con 80 referencias italianas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores-section">
+  <div class="section-header" style="position:relative;z-index:2;">
+    <p class="section-label" style="color:rgba(26,8,0,0.5);">✦ I Nostri Valori ✦</p>
+    <h2 class="section-title" style="color:var(--dark);">Lo que nos <em style="color:var(--dark);">define</em></h2>
+    <div class="section-line" style="background:linear-gradient(90deg,transparent,rgba(26,8,0,0.3),transparent);"></div>
+  </div>
+  <div class="valores-grid">
+    <div class="valor-card">
+      <span class="valor-icon">🌿</span>
+      <div class="valor-title">Ingredientes Auténticos</div>
+      <div class="valor-desc">Importamos directamente desde Italia. Sin atajos, sin sustitutos. Solo lo mejor de cada región.</div>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">❤️</span>
+      <div class="valor-title">Cocina con Alma</div>
+      <div class="valor-desc">Cada plato se elabora con la misma dedicación que en 1987. La pasión no tiene receta pero se nota en cada bocado.</div>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">📖</span>
+      <div class="valor-title">Tradición Familiar</div>
+      <div class="valor-desc">Nuestras recetas llevan generaciones en la familia Del Papa. Son historias comestibles, no simples platos.</div>
+    </div>
+    <div class="valor-card">
+      <span class="valor-icon">🌱</span>
+      <div class="valor-title">Sostenibilidad</div>
+      <div class="valor-desc">Apoyamos productores locales para los ingredientes frescos y reducimos el desperdicio alimentario al mínimo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="index.html" class="logo"><span>Del</span> Papa</a>
+    <p>Cocina italiana auténtica desde 1987. Reservas y pedidos a domicilio disponibles todos los días.</p>
+    <div class="social-icons">
+      <a href="#" class="social-icon">in</a>
+      <a href="#" class="social-icon">ig</a>
+      <a href="#" class="social-icon">fb</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Páginas</h4>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="menu.html">Menú</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Visítanos</h4>
+    <ul>
+      <li><span>Via Roma, 24</span></li>
+      <li><span>Madrid, España</span></li>
+      <li><span>+34 91 234 5678</span></li>
+      <li><span>info@delpapa.es</span></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Horario</h4>
+    <ul>
+      <li><span>Lun – Vie: 13–16h</span></li>
+      <li><span>Lun – Vie: 20–23:30h</span></li>
+      <li><span>Sáb – Dom: 13–24h</span></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Del Papa Cucina Italiana. Todos los derechos reservados.</span>
+  <span>Hecho con ❤️ y mucho tartufo</span>
+</div>
+
+</body>
+</html>
